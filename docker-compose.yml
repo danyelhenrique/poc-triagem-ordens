@@ -1,0 +1,20 @@
+services:
+  db:
+    image: postgres:16
+    environment:
+      POSTGRES_PASSWORD: poc
+    healthcheck:
+      test: ["CMD", "pg_isready", "-U", "postgres"]
+      interval: 3s
+  api:
+    build: .
+    environment:
+      DATABASE_URL: postgres://postgres:poc@db:5432/postgres
+      HOST: 0.0.0.0
+      OPERADOR_TOKEN: ${OPERADOR_TOKEN:?defina}
+      APROVADOR_TOKEN: ${APROVADOR_TOKEN:?defina}
+      LLM_BASE_URL: ${LLM_BASE_URL:-}
+    ports: ["127.0.0.1:3150:3150"]
+    depends_on:
+      db:
+        condition: service_healthy

@@ -1,0 +1,1 @@
+{"name":"triagem-ordens","private":true,"type":"module","scripts":{"serve":"tsx src/server.ts","test":"tsx --test test/core.test.ts test/api.test.ts","start":"tsx src/main.ts","typecheck":"tsc --noEmit -p ."},"dependencies":{"pg":"^8.23.1"},"devDependencies":{"@types/node":"^26.6.12","@types/pg":"^8.23.1","tsx":"^4.23.16","typescript":"^5.9.3"}}

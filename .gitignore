@@ -1,0 +1,16 @@
+node_modules/
+.venv/
+__pycache__/
+.pytest_cache/
+.next/
+next-env.d.ts
+*.tsbuildinfo
+*.joblib
+*.log
+.env
+.env.*
+!.env.example
+data/
+out/
+dist/
+.angular/
